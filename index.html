@@ -4,227 +4,315 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Moment Troc — Meshak</title>
+<meta property="og:title" content="Moment Troc — Meshak" />
+<meta property="og:description" content="Vendre c'est pas convaincre. C'est reconnaître. Découvre la méthode comportementale qui transforme tes prospects en acheteurs." />
+<meta property="og:image" content="https://i.ibb.co/XZ6wzPNw/professional-black-and-white-portrait-ph-PFJ9xd6-HRpq5le-Kj-DWp-J1-Q-R0biaj5-T6q-XZyaj-Uxl5ow.jpg" />
+<meta property="og:image:width" content="1024" />
+<meta property="og:image:height" content="1024" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Moment Troc" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://i.ibb.co/XZ6wzPNw/professional-black-and-white-portrait-ph-PFJ9xd6-HRpq5le-Kj-DWp-J1-Q-R0biaj5-T6q-XZyaj-Uxl5ow.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --noir: #0C0C10; --or: #C9A84C; --or-clair: #E2C46A;
-  --creme: #F5F0E8; --gris: #141418; --gris2: #1c1c22;
-  --dim: #5a5a6a; --mid: #9a9aaa; --rouge: #8B2020;
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --noir:#0C0C10;--or:#C9A84C;--or-clair:#E2C46A;
+  --creme:#F5F0E8;--gris:#141418;--gris2:#1c1c22;
+  --dim:#5a5a6a;--mid:#9a9aaa;--rouge:#8B2020;
 }
-html { scroll-behavior: smooth; }
-body { background: var(--noir); color: var(--creme); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
-body::after {
-  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.3;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
-}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--creme);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
 
-/* PORTAIL */
-#portail { position: fixed; inset: 0; z-index: 100; background: var(--noir); }
-.ecran { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; opacity: 0; pointer-events: none; transition: opacity 0.7s ease; }
-.ecran.actif { opacity: 1; pointer-events: all; }
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.25;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E")}
 
-/* ÉCRAN 1 */
-.entree-contenu { text-align: center; max-width: 640px; }
-.entree-phrase { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 5.5vw, 58px); font-weight: 300; line-height: 1.2; opacity: 0; transform: translateY(14px); animation: up 1.2s ease 0.5s forwards; }
-.entree-phrase em { font-style: italic; color: var(--or); }
-.entree-sous { font-size: 12px; letter-spacing: 0.08em; color: var(--dim); margin-top: 56px; opacity: 0; animation: up 0.8s ease 2s forwards; }
-.entree-btn { display: inline-block; margin-top: 14px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--or); background: none; border: none; cursor: pointer; padding: 10px 0; position: relative; opacity: 0; animation: up 0.8s ease 2.4s forwards; }
-.entree-btn::after { content: ''; position: absolute; bottom: 6px; left: 0; right: 0; height: 1px; background: var(--or); transform: scaleX(0.4); transform-origin: left; transition: transform 0.4s ease; }
-.entree-btn:hover::after { transform: scaleX(1); }
+/* =============================================
+   PORTAIL
+   ============================================= */
+#portail{position:fixed;inset:0;z-index:100;background:var(--noir)}
 
-/* ÉCRAN 2 */
-.question-contenu { max-width: 680px; width: 100%; }
-.q-label { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--or); margin-bottom: 36px; display: block; opacity: 0; animation: up 0.6s ease 0.1s forwards; }
-.q-texte { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 3.8vw, 38px); font-weight: 300; line-height: 1.4; margin-bottom: 52px; opacity: 0; animation: up 0.8s ease 0.3s forwards; }
-.choix-liste { display: flex; flex-direction: column; gap: 2px; }
-.choix-btn { display: block; width: 100%; padding: 22px 30px; background: var(--gris); border: 1px solid rgba(201,168,76,0.06); color: var(--creme); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; line-height: 1.6; text-align: left; cursor: pointer; transition: all 0.3s ease; position: relative; opacity: 0; transform: translateX(-8px); }
-.choix-btn:nth-child(1) { animation: glisser 0.6s ease 0.5s forwards; }
-.choix-btn:nth-child(2) { animation: glisser 0.6s ease 0.7s forwards; }
-.choix-btn:nth-child(3) { animation: glisser 0.6s ease 0.9s forwards; }
-.choix-btn::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--or); transform: scaleY(0); transition: transform 0.3s ease; }
-.choix-btn:hover { background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.2); padding-left: 38px; }
-.choix-btn:hover::before { transform: scaleY(1); }
+.ecran{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px 100px;opacity:0;pointer-events:none;transition:opacity 0.6s ease}
+.ecran.actif{opacity:1;pointer-events:all}
 
-/* ÉCRAN 3 */
-.resultat-contenu { max-width: 620px; width: 100%; }
-.r-reconnaissance { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 2.8vw, 28px); font-style: italic; font-weight: 300; color: var(--mid); line-height: 1.6; margin-bottom: 44px; padding-left: 24px; border-left: 1px solid rgba(201,168,76,0.3); opacity: 0; animation: up 1s ease 0.2s forwards; }
-.r-sep { width: 40px; height: 1px; background: var(--or); margin-bottom: 44px; opacity: 0; animation: up 0.6s ease 0.8s forwards; }
-.r-outil-label { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--or); margin-bottom: 14px; opacity: 0; animation: up 0.6s ease 1s forwards; }
-.r-outil-titre { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 4vw, 44px); font-weight: 300; line-height: 1.15; margin-bottom: 18px; opacity: 0; animation: up 0.8s ease 1.1s forwards; }
-.r-outil-desc { font-size: 14px; line-height: 1.9; color: var(--mid); margin-bottom: 40px; max-width: 460px; opacity: 0; animation: up 0.8s ease 1.3s forwards; }
-.r-cta { display: inline-flex; align-items: center; gap: 14px; padding: 15px 30px; background: transparent; border: 1px solid var(--or); color: var(--or); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; opacity: 0; animation: up 0.8s ease 1.5s forwards; }
-.r-cta:hover { background: var(--or); color: var(--noir); }
-.r-reset { display: block; margin-top: 28px; font-size: 11px; letter-spacing: 0.2em; color: var(--dim); background: none; border: none; cursor: pointer; transition: color 0.3s; opacity: 0; animation: up 0.6s ease 1.8s forwards; }
-.r-reset:hover { color: var(--mid); }
+/* LOGO FIXE */
+.portail-logo{position:absolute;top:28px;left:40px;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--dim);z-index:10}
+.portail-logo span{color:var(--or);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;letter-spacing:0}
 
 /* FOOTER PORTAIL */
-.portail-footer { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
-.pf-logo { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--dim); }
-.pf-logo span { color: var(--or); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; letter-spacing: 0; }
-.pf-scroll { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--dim); background: none; border: none; cursor: pointer; transition: color 0.3s; }
-.pf-scroll:hover { color: var(--or); }
+.portail-footer{position:absolute;bottom:0;left:0;right:0;padding:24px 40px;display:flex;justify-content:space-between;align-items:center}
+.pf-scroll{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--creme);background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);cursor:pointer;transition:all 0.3s;padding:11px 22px}
+.pf-scroll:hover{background:var(--or);color:var(--noir);border-color:var(--or)}
 
-/* PAGE */
-#page { opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
-#page.visible { opacity: 1; pointer-events: all; }
+/* ---- E1 ENTRÉE ---- */
+.entree-contenu{text-align:center;max-width:620px}
+.entree-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--or);margin-bottom:32px;opacity:0;animation:up 0.6s ease 0.2s forwards}
+.entree-phrase{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5.5vw,60px);font-weight:300;line-height:1.2;opacity:0;animation:up 1s ease 0.5s forwards}
+.entree-phrase em{font-style:italic;color:var(--or)}
+.entree-sous{font-size:14px;color:var(--mid);margin-top:40px;line-height:1.7;max-width:420px;margin-left:auto;margin-right:auto;opacity:0;animation:up 0.8s ease 1.4s forwards}
+.entree-btn{display:inline-flex;align-items:center;gap:12px;margin-top:40px;padding:14px 32px;background:transparent;border:1px solid var(--or);color:var(--or);font-size:11px;letter-spacing:0.3em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;opacity:0;animation:up 0.8s ease 1.8s forwards}
+.entree-btn:hover{background:var(--or);color:var(--noir)}
+.entree-btn::after{content:'→'}
+
+/* ---- E2 QUIZ ---- */
+.quiz-wrap{max-width:660px;width:100%}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.quiz-step{font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--or)}
+.quiz-pct{font-size:10px;letter-spacing:0.2em;color:var(--dim)}
+.quiz-bar-track{width:100%;height:2px;background:rgba(201,168,76,0.12);margin-bottom:44px;border-radius:2px}
+.quiz-bar-fill{height:100%;background:var(--or);border-radius:2px;transition:width 0.5s ease;width:0%}
+.quiz-question{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,36px);font-weight:300;line-height:1.4;margin-bottom:40px}
+.quiz-choix{display:flex;flex-direction:column;gap:2px}
+
+.choix-item{display:flex;align-items:flex-start;gap:18px;padding:20px 24px;background:var(--gris);border:1px solid rgba(201,168,76,0.06);cursor:pointer;transition:all 0.28s ease;text-align:left;opacity:0;transform:translateY(8px)}
+.choix-item.visible{opacity:1;transform:translateY(0)}
+.choix-item:hover{background:rgba(201,168,76,0.05);border-color:rgba(201,168,76,0.25);padding-left:30px}
+.choix-item:active{background:rgba(201,168,76,0.1)}
+.choix-num{font-size:10px;letter-spacing:0.2em;color:var(--or);min-width:20px;padding-top:3px;font-weight:400}
+.choix-texte{font-size:14px;line-height:1.65;color:var(--creme)}
+
+/* ---- E3 RÉSUMÉ ---- */
+.resume-wrap{max-width:640px;width:100%}
+.resume-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--or);margin-bottom:24px;opacity:0;animation:up 0.6s ease 0.1s forwards}
+.resume-titre{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.2vw,34px);font-weight:300;line-height:1.35;margin-bottom:32px;opacity:0;animation:up 0.8s ease 0.3s forwards}
+.resume-titre em{font-style:italic;color:var(--or)}
+.resume-blocs{display:flex;flex-direction:column;gap:2px;margin-bottom:40px}
+.resume-item{display:flex;gap:16px;align-items:flex-start;padding:16px 20px;background:var(--gris);border-left:2px solid rgba(201,168,76,0.3);opacity:0;animation:up 0.6s ease var(--d,0.5s) forwards}
+.resume-icon{color:var(--or);font-size:16px;min-width:20px}
+.resume-texte{font-size:13px;color:var(--mid);line-height:1.7}
+.resume-texte strong{color:var(--creme);font-weight:400}
+.resume-conclusion{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.5vw,24px);font-style:italic;font-weight:300;color:var(--mid);padding-left:20px;border-left:1px solid rgba(201,168,76,0.25);margin-bottom:36px;line-height:1.6;opacity:0;animation:up 0.8s ease 0.9s forwards}
+.resume-suite{display:inline-flex;align-items:center;gap:12px;padding:14px 28px;background:transparent;border:1px solid var(--or);color:var(--or);font-size:11px;letter-spacing:0.25em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;opacity:0;animation:up 0.6s ease 1.1s forwards}
+.resume-suite:hover{background:var(--or);color:var(--noir)}
+.resume-suite::after{content:'→'}
+
+/* ---- E4 RÉSULTAT ---- */
+.resultat-wrap{max-width:640px;width:100%}
+.r-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;color:var(--or);margin-bottom:16px;opacity:0;animation:up 0.6s ease 0.1s forwards}
+.r-titre{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,46px);font-weight:300;line-height:1.15;margin-bottom:16px;opacity:0;animation:up 0.8s ease 0.3s forwards}
+.r-desc{font-size:14px;line-height:1.9;color:var(--mid);margin-bottom:36px;max-width:480px;opacity:0;animation:up 0.8s ease 0.5s forwards}
+.r-cta{display:inline-flex;align-items:center;gap:14px;padding:15px 32px;background:transparent;border:1px solid var(--or);color:var(--or);font-size:11px;letter-spacing:0.3em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;opacity:0;animation:up 0.8s ease 0.7s forwards}
+.r-cta:hover{background:var(--or);color:var(--noir)}
+
+.r-autres{margin-top:40px;opacity:0;animation:up 0.6s ease 0.9s forwards}
+.r-autres-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.r-autres-grille{display:flex;gap:2px}
+.r-autre-btn{flex:1;padding:18px 20px;background:var(--gris);border:1px solid rgba(201,168,76,0.06);color:var(--mid);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:300;cursor:pointer;transition:all 0.3s;text-align:left;line-height:1.5}
+.r-autre-btn:hover{border-color:rgba(201,168,76,0.3);color:var(--or);background:rgba(201,168,76,0.04)}
+.r-autre-nom{display:block;font-size:13px;color:var(--creme);margin-bottom:3px;font-weight:400}
+
+.r-reset{display:block;margin-top:28px;font-size:11px;letter-spacing:0.2em;color:var(--dim);background:none;border:none;cursor:pointer;transition:color 0.3s;opacity:0;animation:up 0.5s ease 1.1s forwards}
+.r-reset:hover{color:var(--mid)}
+
+/* =============================================
+   PAGE SCROLLABLE
+   ============================================= */
+#page{opacity:0;pointer-events:none;transition:opacity 0.8s ease}
+#page.visible{opacity:1;pointer-events:all}
+
+/* BOUTON RETOUR */
+.btn-retour{position:fixed;top:24px;left:24px;z-index:500;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--dim);background:rgba(12,12,16,0.9);border:1px solid rgba(201,168,76,0.15);padding:10px 18px;cursor:pointer;transition:all 0.3s;backdrop-filter:blur(10px);display:none}
+.btn-retour:hover{color:var(--or);border-color:rgba(201,168,76,0.4)}
 
 /* DANGER */
-.danger { min-height: 100vh; background: var(--noir); padding: 120px 0; position: relative; overflow: hidden; }
-.danger::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(139,32,32,0.4), transparent); }
-.danger-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
-.danger-surtitre { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(139,32,32,0.9); margin-bottom: 28px; display: block; }
-.danger-titre { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 300; line-height: 1.1; max-width: 780px; margin-bottom: 80px; }
-.danger-titre em { font-style: italic; color: var(--or); }
+.danger{padding:120px 0 80px;position:relative;border-top:1px solid rgba(139,32,32,0.2)}
+.danger::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(139,32,32,0.5),transparent)}
+.s-inner{max-width:1060px;margin:0 auto;padding:0 48px}
+.s-eyebrow{font-size:10px;letter-spacing:0.4em;text-transform:uppercase;margin-bottom:24px;display:block}
+.danger .s-eyebrow{color:rgba(200,60,60,0.9)}
+.s-titre{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,58px);font-weight:300;line-height:1.1;margin-bottom:72px}
+.s-titre em{font-style:italic;color:var(--or)}
 
-.chiffres-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 72px; }
-.chiffre-bloc { background: var(--gris); border: 1px solid rgba(139,32,32,0.08); padding: 48px 36px; position: relative; transition: border-color 0.4s; }
-.chiffre-bloc:hover { border-color: rgba(139,32,32,0.25); }
-.chiffre-bloc::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, var(--rouge), transparent); opacity: 0.5; }
-.chiffre-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 6vw, 80px); font-weight: 300; line-height: 1; color: var(--creme); margin-bottom: 6px; }
-.chiffre-num span { color: rgba(139,32,32,0.9); font-size: 0.6em; }
-.chiffre-label { font-size: 13px; color: var(--mid); line-height: 1.7; margin-bottom: 20px; }
-.chiffre-source { font-size: 10px; color: var(--dim); font-style: italic; }
+.chiffres-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:64px}
+.chiffre-bloc{background:var(--gris);border:1px solid rgba(139,32,32,0.1);padding:44px 32px;position:relative;transition:border-color 0.3s}
+.chiffre-bloc:hover{border-color:rgba(139,32,32,0.3)}
+.chiffre-bloc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--rouge),transparent);opacity:0.6}
+.chiffre-num{font-family:'Cormorant Garamond',serif;font-size:clamp(50px,6vw,76px);font-weight:300;line-height:1;color:var(--creme);margin-bottom:8px}
+.chiffre-num span{color:rgba(180,50,50,0.9);font-size:0.55em}
+.chiffre-label{font-size:13px;color:var(--mid);line-height:1.75;margin-bottom:18px}
+.chiffre-source{font-size:10px;color:var(--dim);font-style:italic}
 
-.danger-narration { max-width: 680px; margin: 0 auto 80px; text-align: center; }
-.danger-narration p { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 2.8vw, 30px); font-style: italic; font-weight: 300; line-height: 1.6; color: var(--mid); }
-.danger-narration p strong { color: var(--creme); font-style: normal; font-weight: 400; }
+.narration{max-width:640px;margin:0 auto 72px;text-align:center}
+.narration p{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.6vw,28px);font-style:italic;font-weight:300;line-height:1.65;color:var(--mid)}
+.narration p strong{color:var(--creme);font-style:normal;font-weight:400}
 
-.jonction { display: flex; align-items: center; gap: 32px; max-width: 640px; margin: 0 auto; padding: 48px 0; }
-.jonction-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(201,168,76,0.3)); }
-.jonction-line.r { background: linear-gradient(to left, transparent, rgba(201,168,76,0.3)); }
-.jonction-texte { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--or); white-space: nowrap; }
+.jonction{display:flex;align-items:center;gap:28px;max-width:600px;margin:0 auto;padding:48px 0}
+.j-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.3))}
+.j-line.r{background:linear-gradient(to left,transparent,rgba(201,168,76,0.3))}
+.j-texte{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--or);white-space:nowrap}
 
 /* MESHAK */
-.meshak { background: var(--gris); padding: 120px 0; border-top: 1px solid rgba(201,168,76,0.08); }
-.meshak-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 360px 1fr; gap: 80px; align-items: start; }
-.meshak-photo-col { position: sticky; top: 40px; }
-.meshak-photo-wrap { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
-.meshak-photo-wrap::before { content: ''; position: absolute; inset: -1px; border: 1px solid rgba(201,168,76,0.15); z-index: 2; pointer-events: none; }
-.meshak-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: contrast(1.05) brightness(0.9); display: block; }
-.meshak-nom { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; margin: 18px 0 4px; }
-.meshak-titre-poste { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--or); }
+.meshak{padding:100px 0;background:var(--gris);border-top:1px solid rgba(201,168,76,0.08)}
+.meshak-grid{display:grid;grid-template-columns:340px 1fr;gap:80px;align-items:start}
+.photo-col{position:sticky;top:40px}
+.photo-frame{position:relative;width:100%;aspect-ratio:1;overflow:hidden}
+.photo-frame::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,168,76,0.15);pointer-events:none}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(0.88) contrast(1.05);display:block}
+.photo-nom{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin:18px 0 4px}
+.photo-poste{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--or)}
 
-.meshak-surtitre { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--or); margin-bottom: 28px; display: block; }
-.meshak-accroche { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 300; line-height: 1.2; margin-bottom: 40px; }
-.meshak-accroche em { font-style: italic; color: var(--or); }
-.meshak-texte { font-size: 15px; line-height: 1.95; color: var(--mid); margin-bottom: 28px; }
-.meshak-texte strong { color: var(--creme); font-weight: 400; }
+.texte-col .s-eyebrow{color:var(--or)}
+.accroche{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.2vw,42px);font-weight:300;line-height:1.2;margin-bottom:36px}
+.accroche em{font-style:italic;color:var(--or)}
+.para{font-size:15px;line-height:1.95;color:var(--mid);margin-bottom:26px}
+.para strong{color:var(--creme);font-weight:400}
 
-.science-blocs { margin-top: 56px; display: flex; flex-direction: column; gap: 2px; }
-.science-item { background: rgba(201,168,76,0.03); border: 1px solid rgba(201,168,76,0.08); padding: 24px 28px; display: flex; gap: 24px; align-items: flex-start; transition: border-color 0.3s; }
-.science-item:hover { border-color: rgba(201,168,76,0.2); }
-.science-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--or); line-height: 1; min-width: 72px; }
-.science-num sub { font-size: 0.45em; color: var(--dim); }
-.science-texte { font-size: 13px; line-height: 1.8; color: var(--mid); }
-.science-texte strong { display: block; color: var(--creme); font-size: 14px; font-weight: 400; margin-bottom: 4px; }
-.science-source { font-size: 10px; color: var(--dim); font-style: italic; margin-top: 6px; display: block; }
+.science-liste{margin-top:48px;display:flex;flex-direction:column;gap:2px}
+.science-item{display:flex;gap:24px;align-items:flex-start;padding:22px 26px;background:rgba(201,168,76,0.03);border:1px solid rgba(201,168,76,0.08);transition:border-color 0.3s}
+.science-item:hover{border-color:rgba(201,168,76,0.22)}
+.s-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--or);line-height:1;min-width:68px}
+.s-num sub{font-size:0.42em;color:var(--dim)}
+.s-body{font-size:13px;line-height:1.8;color:var(--mid)}
+.s-body strong{display:block;color:var(--creme);font-size:14px;font-weight:400;margin-bottom:4px}
+.s-source{font-size:10px;color:var(--dim);font-style:italic;margin-top:5px;display:block}
 
-.philo-bloc { margin-top: 56px; padding: 40px; background: var(--noir); border: 1px solid rgba(201,168,76,0.1); position: relative; }
-.philo-bloc::before { content: '"'; position: absolute; top: -20px; left: 32px; font-family: 'Cormorant Garamond', serif; font-size: 80px; color: var(--or); line-height: 1; opacity: 0.4; }
-.philo-citation { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 2.5vw, 26px); font-style: italic; font-weight: 300; line-height: 1.55; color: var(--creme); margin-bottom: 20px; }
-.philo-auteur { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--or); }
+.philo{margin-top:52px;padding:36px 40px;background:var(--noir);border:1px solid rgba(201,168,76,0.12);position:relative}
+.philo::before{content:'"';position:absolute;top:-18px;left:32px;font-family:'Cormorant Garamond',serif;font-size:72px;color:var(--or);line-height:1;opacity:0.35}
+.philo-cite{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.2vw,24px);font-style:italic;font-weight:300;line-height:1.55;color:var(--creme);margin-bottom:18px}
+.philo-auteur{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--or)}
 
 /* OUTILS */
-.outils { background: var(--noir); padding: 120px 0; border-top: 1px solid rgba(201,168,76,0.08); }
-.outils-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
-.outils-surtitre { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--dim); margin-bottom: 20px; display: block; }
-.outils-titre { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 50px); font-weight: 300; line-height: 1.1; margin-bottom: 56px; }
-.outils-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-.outil-carte { background: var(--gris); border: 1px solid rgba(201,168,76,0.06); padding: 44px 32px; text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden; transition: all 0.3s; }
-.outil-carte::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, var(--or), var(--or-clair)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
-.outil-carte:hover { background: rgba(201,168,76,0.03); border-color: rgba(201,168,76,0.2); }
-.outil-carte:hover::after { transform: scaleX(1); }
-.outil-num { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--or); margin-bottom: 20px; display: block; }
-.outil-nom { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; line-height: 1.2; margin-bottom: 14px; }
-.outil-desc { font-size: 13px; color: var(--dim); line-height: 1.85; margin-bottom: 32px; }
-.outil-lien { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--or); display: flex; align-items: center; gap: 10px; }
-.outil-lien::after { content: ''; width: 20px; height: 1px; background: var(--or); transition: width 0.3s; }
-.outil-carte:hover .outil-lien::after { width: 40px; }
+.outils{padding:100px 0;background:var(--noir);border-top:1px solid rgba(201,168,76,0.08)}
+.outils .s-eyebrow{color:var(--dim)}
+.outils-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px}
+.outil-carte{background:var(--gris);border:1px solid rgba(201,168,76,0.06);padding:40px 30px;text-decoration:none;color:inherit;display:block;position:relative;overflow:hidden;transition:all 0.3s}
+.outil-carte::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--or),var(--or-clair));transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.outil-carte:hover{background:rgba(201,168,76,0.03);border-color:rgba(201,168,76,0.2)}
+.outil-carte:hover::after{transform:scaleX(1)}
+.outil-num{font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--or);margin-bottom:18px;display:block}
+.outil-nom{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;line-height:1.2;margin-bottom:12px}
+.outil-desc{font-size:13px;color:var(--dim);line-height:1.85;margin-bottom:28px}
+.outil-lien{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--or);display:flex;align-items:center;gap:10px}
+.outil-lien::after{content:'';width:20px;height:1px;background:var(--or);transition:width 0.3s}
+.outil-carte:hover .outil-lien::after{width:38px}
 
 /* FOOTER */
-.page-footer { padding: 48px; text-align: center; border-top: 1px solid rgba(201,168,76,0.08); }
-.page-footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--or); margin-bottom: 10px; }
-.page-footer-sub { font-size: 11px; letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; }
+.page-footer{padding:48px;text-align:center;border-top:1px solid rgba(201,168,76,0.08)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--or);margin-bottom:10px}
+.footer-sub{font-size:11px;letter-spacing:0.2em;color:var(--dim);text-transform:uppercase}
 
 /* ANIMATIONS */
-@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes glisser { to { opacity: 1; transform: translateX(0); } }
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glisser{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-@media (max-width: 768px) {
-  .chiffres-grille, .outils-grille { grid-template-columns: 1fr; }
-  .meshak-inner { grid-template-columns: 1fr; gap: 48px; }
-  .meshak-photo-col { position: static; }
-  .meshak-photo-wrap { max-width: 260px; }
-  .danger-inner, .meshak-inner, .outils-inner { padding: 0 24px; }
-  .portail-footer { padding: 16px 20px; }
-  .jonction-texte { font-size: 9px; letter-spacing: 0.12em; }
+/* MOBILE */
+@media(max-width:768px){
+  .chiffres-grille{grid-template-columns:1fr}
+  .meshak-grid{grid-template-columns:1fr;gap:48px}
+  .photo-col{position:static}
+  .photo-frame{max-width:240px}
+  .outils-grille{grid-template-columns:1fr}
+  .s-inner{padding:0 24px}
+  .portail-logo{left:20px}
+  .portail-footer{padding:18px 20px}
+  .r-autres-grille{flex-direction:column}
+  .jonction{display:none}
 }
 </style>
 </head>
 <body>
 
-<!-- PORTAIL -->
+<!-- =============================================
+     PORTAIL
+     ============================================= -->
 <div id="portail">
-  <!-- E1 -->
+  <div class="portail-logo"><span>Meshak</span> &nbsp;·&nbsp; Moment Troc</div>
+
+  <!-- E1 — ENTRÉE -->
   <div class="ecran actif" id="e1">
     <div class="entree-contenu">
+      <p class="entree-eyebrow">Moment Troc</p>
       <p class="entree-phrase">Tu fais tout bien.<br>Et pourtant les gens<br><em>ne passent pas à l'acte.</em></p>
-      <p class="entree-sous">Une seule question.</p>
-      <button class="entree-btn" onclick="allerA('e2')">Continuer</button>
+      <p class="entree-sous">4 questions. On analyse ta situation et on t'oriente vers l'outil dont tu as vraiment besoin.</p>
+      <button class="entree-btn" onclick="demarrerQuiz()">Commencer</button>
     </div>
     <div class="portail-footer">
-      <div class="pf-logo"><span>Meshak</span> &nbsp;·&nbsp; Moment Troc</div>
+      <div></div>
       <button class="pf-scroll" onclick="ouvrirPage()">↓ Voir la méthode</button>
     </div>
   </div>
 
-  <!-- E2 -->
+  <!-- E2 — QUIZ -->
   <div class="ecran" id="e2">
-    <div class="question-contenu">
-      <span class="q-label">Une seule question</span>
-      <p class="q-texte">Quand un prospect disparaît sans répondre, ta première réaction c'est quoi ?</p>
-      <div class="choix-liste">
-        <button class="choix-btn" onclick="choisir('automatiseur')">Je me dis que j'aurais dû envoyer le message différemment. Je cherche la bonne formule.</button>
-        <button class="choix-btn" onclick="choisir('optimiseur')">Je me demande si mon offre était assez claire, assez solide. Peut-être le prix.</button>
-        <button class="choix-btn" onclick="choisir('elevateur')">Je me dis qu'il n'était pas prêt. Que ce n'est pas le bon moment pour lui.</button>
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <span class="quiz-step" id="quiz-step">Question 1 / 4</span>
+        <span class="quiz-pct" id="quiz-pct">0%</span>
       </div>
+      <div class="quiz-bar-track"><div class="quiz-bar-fill" id="quiz-bar"></div></div>
+      <p class="quiz-question" id="quiz-question"></p>
+      <div class="quiz-choix" id="quiz-choix"></div>
     </div>
     <div class="portail-footer">
-      <div class="pf-logo"><span>Meshak</span> &nbsp;·&nbsp; Moment Troc</div>
+      <div></div>
       <button class="pf-scroll" onclick="ouvrirPage()">↓ Voir la méthode</button>
     </div>
   </div>
 
-  <!-- E3 -->
+  <!-- E3 — RÉSUMÉ CE QU'ON A COMPRIS -->
   <div class="ecran" id="e3">
-    <div class="resultat-contenu">
-      <p class="r-reconnaissance" id="r-rec"></p>
-      <div class="r-sep"></div>
-      <p class="r-outil-label" id="r-label"></p>
-      <h2 class="r-outil-titre" id="r-titre"></h2>
-      <p class="r-outil-desc" id="r-desc"></p>
-      <a class="r-cta" id="r-cta" href="#" target="_blank"></a>
-      <button class="r-reset" onclick="recommencer()">↩ Recommencer</button>
+    <div class="resume-wrap">
+      <p class="resume-eyebrow">Ce qu'on a compris de toi</p>
+      <p class="resume-titre" id="resume-titre"></p>
+      <div class="resume-blocs" id="resume-blocs"></div>
+      <p class="resume-conclusion" id="resume-conclusion"></p>
+      <button class="resume-suite" onclick="allerA('e4')">Voir ce qu'il te faut</button>
     </div>
     <div class="portail-footer">
-      <div class="pf-logo"><span>Meshak</span> &nbsp;·&nbsp; Moment Troc</div>
+      <div></div>
+      <button class="pf-scroll" onclick="ouvrirPage()">↓ Voir la méthode</button>
+    </div>
+  </div>
+
+  <!-- E4 — RÉSULTAT -->
+  <div class="ecran" id="e4">
+    <div class="resultat-wrap">
+      <p class="r-eyebrow">Ce dont tu as le plus besoin</p>
+      <h2 class="r-titre" id="r-titre"></h2>
+      <p class="r-desc" id="r-desc"></p>
+      <button class="r-cta" id="r-cta" onclick="acceder('principal')"></button>
+
+      <div class="r-autres" id="r-autres">
+        <p class="r-autres-label">Les autres outils — si tu veux explorer</p>
+        <div class="r-autres-grille">
+          <button class="r-autre-btn" id="r-autre-1" onclick="acceder('autre1')">
+            <span class="r-autre-nom" id="r-autre-1-nom"></span>
+            <span id="r-autre-1-desc"></span>
+          </button>
+          <button class="r-autre-btn" id="r-autre-2" onclick="acceder('autre2')">
+            <span class="r-autre-nom" id="r-autre-2-nom"></span>
+            <span id="r-autre-2-desc"></span>
+          </button>
+        </div>
+      </div>
+
+      <button class="r-reset" onclick="recommencer()">↩ Recommencer depuis le début</button>
+    </div>
+    <div class="portail-footer">
+      <div></div>
       <button class="pf-scroll" onclick="ouvrirPage()">↓ Comprendre pourquoi ça marche</button>
     </div>
   </div>
+
 </div>
 
-<!-- PAGE -->
+<!-- BOUTON RETOUR (page scrollable) -->
+<button class="btn-retour" id="btn-retour" onclick="revenirPortail()">← Retour</button>
+
+<!-- =============================================
+     PAGE SCROLLABLE
+     ============================================= -->
 <div id="page">
 
-  <!-- CHIFFRES -->
+  <!-- SECTION CHIFFRES -->
   <section class="danger">
-    <div class="danger-inner">
-      <span class="danger-surtitre reveal">Ce que les données disent</span>
-      <h2 class="danger-titre reveal">Sur 100 prospects qui te contactent,<br><em>97 ne vont jamais acheter.</em><br>Pas à cause de ton prix.</h2>
+    <div class="s-inner">
+      <span class="s-eyebrow reveal">Ce que les données disent</span>
+      <h2 class="s-titre reveal">Sur 100 prospects qui te contactent,<br><em>97 ne vont jamais acheter.</em><br>Pas à cause de ton prix.</h2>
 
       <div class="chiffres-grille">
         <div class="chiffre-bloc reveal">
@@ -235,23 +323,23 @@ body::after {
         <div class="chiffre-bloc reveal">
           <div class="chiffre-num">44<span>%</span></div>
           <p class="chiffre-label">des vendeurs abandonnent après une seule relance. Pourtant il faut en moyenne 8 tentatives pour atteindre un prospect.</p>
-          <span class="chiffre-source">Inside Sales — analyse de 450 000+ interactions commerciales</span>
+          <span class="chiffre-source">Inside Sales — 450 000+ interactions commerciales analysées</span>
         </div>
         <div class="chiffre-bloc reveal">
           <div class="chiffre-num">63<span>%</span></div>
           <p class="chiffre-label">des prospects qui disent "pas maintenant" achèteront plus tard — chez quelqu'un d'autre. Parce que personne ne les a reconnus.</p>
-          <span class="chiffre-source">Marketing Sherpa — étude longitudinale sur les cycles d'achat</span>
+          <span class="chiffre-source">Marketing Sherpa — étude longitudinale cycles d'achat</span>
         </div>
       </div>
 
-      <div class="danger-narration reveal">
-        <p>Le problème n'est pas ton offre.<br>Le problème c'est que <strong>tu parles avant de reconnaître.</strong><br>Et eux disparaissent — pas parce qu'ils ne veulent pas.<br>Mais parce qu'ils n'ont pas encore été vus.</p>
+      <div class="narration reveal">
+        <p>Le problème n'est pas ton offre.<br>Le problème c'est que <strong>tu parles avant de reconnaître.</strong><br>Et eux disparaissent — pas parce qu'ils ne veulent pas.<br>Mais parce qu'ils n'ont pas encore été <strong>vus.</strong></p>
       </div>
 
       <div class="chiffres-grille">
         <div class="chiffre-bloc reveal">
           <div class="chiffre-num">95<span>%</span></div>
-          <p class="chiffre-label">des décisions d'achat sont prises de façon subconsciente. Pas par la logique — par ce que la personne ressent déjà.</p>
+          <p class="chiffre-label">des décisions d'achat sont prises de façon subconsciente. Pas par la logique — par ce que la personne ressent déjà avant que tu parles.</p>
           <span class="chiffre-source">Gerald Zaltman, Harvard Business School</span>
         </div>
         <div class="chiffre-bloc reveal">
@@ -267,71 +355,78 @@ body::after {
       </div>
 
       <div class="jonction reveal">
-        <div class="jonction-line"></div>
-        <span class="jonction-texte">Ce que Moment Troc fait de ces données</span>
-        <div class="jonction-line r"></div>
+        <div class="j-line"></div>
+        <span class="j-texte">Ce que Moment Troc fait de ces données</span>
+        <div class="j-line r"></div>
       </div>
     </div>
   </section>
 
-  <!-- MESHAK -->
+  <!-- SECTION MESHAK -->
   <section class="meshak">
-    <div class="meshak-inner">
-      <div class="meshak-photo-col reveal">
-        <div class="meshak-photo-wrap">
-          <img src="https://i.ibb.co/nN0VGG9F/professional-black-and-white-portrait-ph-PFJ9xd6HRpq5leKjDWpJ1Q-R0biaj5T6qXZyajUxl5ow.jpg" alt="Meshak" onerror="this.parentElement.style.background='#1c1c22'; this.style.display='none';">
-        </div>
-        <p class="meshak-nom">Meshak</p>
-        <p class="meshak-titre-poste">Fondateur · Moment Troc</p>
-      </div>
+    <div class="s-inner">
+      <div class="meshak-grid">
 
-      <div class="meshak-texte-col">
-        <span class="meshak-surtitre reveal">La méthode</span>
-        <h2 class="meshak-accroche reveal">Vendre ce n'est pas convaincre.<br><em>C'est reconnaître.</em></h2>
-        <p class="meshak-texte reveal">J'ai observé quelque chose à l'université que je n'arrivais pas à expliquer : je m'achetais des choses dont je n'avais pas besoin — et je refusais d'autres choses dont j'avais besoin. La décision ne venait pas de la logique. Elle venait d'un état interne que je ne nommais pas.</p>
-        <p class="meshak-texte reveal">C'est là que j'ai compris ce que la science confirme depuis des décennies : <strong>les gens n'achètent pas ce qu'ils veulent. Ils achètent ce qui active un circuit qu'ils ont déjà.</strong> Un circuit de survie, de confort, de statut, de transformation ou d'identité.</p>
-        <p class="meshak-texte reveal">Moment Troc est construit sur une seule idée : avant de proposer quoi que ce soit, il faut <strong>reconnaître dans quel état se trouve ton prospect.</strong> Pas deviner. Reconnaître. Et quand tu reconnais juste — la vente ne se fait pas. Elle arrive.</p>
-
-        <div class="science-blocs">
-          <div class="science-item reveal">
-            <div class="science-num">95<sub>%</sub></div>
-            <div class="science-texte">
-              <strong>La décision est déjà prise — inconsciemment</strong>
-              Le cerveau décide avant que la personne en soit consciente. Ce que tu dis après ne fait que confirmer ou briser ce qui s'est déjà passé en elle.
-              <span class="science-source">Gerald Zaltman, Harvard — Mind of the Market</span>
-            </div>
+        <div class="photo-col reveal">
+          <div class="photo-frame">
+            <img src="https://i.ibb.co/XZ6wzPNw/professional-black-and-white-portrait-ph-PFJ9xd6-HRpq5le-Kj-DWp-J1-Q-R0biaj5-T6q-XZyaj-Uxl5ow.jpg" alt="Meshak" onerror="this.parentElement.style.background='#1c1c22';this.style.display='none'">
           </div>
-          <div class="science-item reveal">
-            <div class="science-num">86<sub>%</sub></div>
-            <div class="science-texte">
-              <strong>Les émotions guident l'achat, pas les arguments</strong>
-              86% des choix d'achat sont déterminés par des besoins émotionnels. Ton argumentaire logique arrive trop tard — la décision est déjà prise ailleurs.
-              <span class="science-source">Greenbook — 2 études, 2 000+ consommateurs (2023)</span>
-            </div>
-          </div>
-          <div class="science-item reveal">
-            <div class="science-num">70<sub>%</sub></div>
-            <div class="science-texte">
-              <strong>L'engagement se joue sur la reconnaissance, pas le produit</strong>
-              Gallup a scanné des cerveaux de clients fidèles : ce qui s'activait c'était le centre de la passion et de la reconnaissance — pas l'évaluation rationnelle du produit.
-              <span class="science-source">Gallup & Nihon University — étude fMRI</span>
-            </div>
-          </div>
+          <p class="photo-nom">Meshak</p>
+          <p class="photo-poste">Fondateur · Moment Troc</p>
         </div>
 
-        <div class="philo-bloc reveal">
-          <p class="philo-citation">"Les gens n'achètent pas ton produit. Ils achètent la reconnaissance de ce qu'ils vivent déjà. Moment Troc est la méthode qui rend cette reconnaissance possible — avant même que tu ouvres la bouche."</p>
-          <p class="philo-auteur">Meshak — Fondateur de Moment Troc</p>
+        <div class="texte-col">
+          <span class="s-eyebrow reveal">La méthode</span>
+          <h2 class="accroche reveal">Vendre ce n'est pas convaincre.<br><em>C'est reconnaître.</em></h2>
+
+          <p class="para reveal">J'ai observé quelque chose à l'université que je n'arrivais pas à expliquer : je m'achetais des choses dont je n'avais pas besoin — et je refusais d'autres choses dont j'avais besoin. La décision ne venait pas de la logique. Elle venait d'un état interne que je ne nommais pas encore.</p>
+
+          <p class="para reveal">C'est là que j'ai compris ce que la science confirme depuis des décennies : <strong>les gens n'achètent pas ce qu'ils veulent. Ils achètent ce qui active un circuit qu'ils ont déjà.</strong> Un circuit de survie, de confort, de statut, de transformation ou d'identité.</p>
+
+          <p class="para reveal">Moment Troc est construit sur une seule idée : avant de proposer quoi que ce soit, il faut <strong>reconnaître dans quel état se trouve ton prospect.</strong> Pas deviner. Reconnaître. Et quand tu reconnais juste — la vente ne se fait pas. Elle arrive.</p>
+
+          <div class="science-liste">
+            <div class="science-item reveal">
+              <div class="s-num">95<sub>%</sub></div>
+              <div class="s-body">
+                <strong>La décision est déjà prise — avant que tu parles</strong>
+                Le cerveau décide d'acheter avant que la personne en soit consciente. Ce que tu dis après ne fait que confirmer ou briser ce qui s'est déjà passé en elle.
+                <span class="s-source">Gerald Zaltman, Harvard — Mind of the Market</span>
+              </div>
+            </div>
+            <div class="science-item reveal">
+              <div class="s-num">86<sub>%</sub></div>
+              <div class="s-body">
+                <strong>Les émotions guident l'achat — pas tes arguments</strong>
+                86% des choix d'achat sont déterminés par des besoins émotionnels. Ton argumentaire logique arrive trop tard — la décision est déjà prise ailleurs dans le cerveau.
+                <span class="s-source">Greenbook — 2 études, 2 000+ consommateurs analysés (2023)</span>
+              </div>
+            </div>
+            <div class="science-item reveal">
+              <div class="s-num">70<sub>%</sub></div>
+              <div class="s-body">
+                <strong>La reconnaissance crée l'engagement — pas le produit</strong>
+                Gallup a scanné les cerveaux de clients avec une forte loyauté de marque : ce qui s'activait c'était le centre de la passion et de la reconnaissance — pas l'évaluation rationnelle du produit.
+                <span class="s-source">Gallup & Nihon University — étude fMRI sur l'engagement client</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="philo reveal">
+            <p class="philo-cite">"Les gens n'achètent pas ton produit. Ils achètent la reconnaissance de ce qu'ils vivent déjà. Moment Troc est la méthode qui rend cette reconnaissance possible — avant même que tu ouvres la bouche."</p>
+            <p class="philo-auteur">Meshak — Fondateur de Moment Troc</p>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- OUTILS -->
+  <!-- SECTION OUTILS -->
   <section class="outils">
-    <div class="outils-inner">
-      <span class="outils-surtitre reveal">L'écosystème</span>
-      <h2 class="outils-titre reveal">Trois outils.<br>Une seule logique.</h2>
+    <div class="s-inner">
+      <span class="s-eyebrow reveal">L'écosystème</span>
+      <h2 class="s-titre reveal" style="margin-bottom:0">Trois outils.<br>Une seule logique.</h2>
       <div class="outils-grille">
         <a class="outil-carte reveal" href="https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiRm9ybXVsYWlyZSBtb21lbnQgdHJvYyIsImIiOiJKJ2FpZGUgYXZlYyBjZXQgb3V0aWwgw6AgY2FwdHVyZXIgbGVzIGxlYWRzIHByb2ZpbCwgcGF5cyBuaXZlYXUgZGUgbcOpZmlhbmNlIiwiaSI6Imh0dHBzOi8vaWJiLmNvL25OMFZHRzlGIiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfb2I2a2tzIiwidCI6ImJvdXRpcXVlIn0=" target="_blank">
           <span class="outil-num">Outil 01</span>
@@ -342,7 +437,7 @@ body::after {
         <a class="outil-carte reveal" href="https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiRWJvb2sgbW9tZW50IHRyb2MiLCJiIjoiSidhaWRlcyBsZXMgZ2VucyDDoCByZWNvbm5hw650cmUgbGV1cnMgcHJvc3BlY3QiLCJpIjoiaHR0cHM6Ly9wb3N0aW1nLmNjL1l2bjBSd2NQIiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfYTh3cmFiIiwidCI6ImJvdXRpcXVlIn0=" target="_blank">
           <span class="outil-num">Outil 02</span>
           <h3 class="outil-nom">Ebook Moment Troc</h3>
-          <p class="outil-desc">Comprends pourquoi tes prospects disparaissent — et comment les reconnaître là où ils sont avant de leur proposer quoi que ce soit.</p>
+          <p class="outil-desc">Comprends les 6 profils acheteurs et ce qui déclenche leur passage à l'acte. La base de toute vente qui ne force pas.</p>
           <span class="outil-lien">Accéder</span>
         </a>
         <a class="outil-carte reveal" href="https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiTW9tZW50IHRyb2Mgc3R1ZGlvIiwiYiI6IkonYWlkZXMgbGVzIGVudHJlcHJlbmV1cnMgw6AgcmVjb25uYcOudHJlIGxldXJzIHByb3NwZWN0IiwiaSI6Imh0dHBzOi8vaWJiLmNvL3lubTRNa2h6IiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfb244amZtIiwidCI6ImJvdXRpcXVlIn0=" target="_blank">
@@ -356,81 +451,296 @@ body::after {
   </section>
 
   <footer class="page-footer">
-    <p class="page-footer-logo">Moment Troc</p>
-    <p class="page-footer-sub">Vendre c'est pas convaincre. C'est reconnaître.</p>
+    <p class="footer-logo">Moment Troc</p>
+    <p class="footer-sub">Vendre c'est pas convaincre. C'est reconnaître.</p>
   </footer>
+
 </div>
 
 <script>
-const profils = {
-  automatiseur: {
-    rec: "Tu cherches la bonne séquence. Le bon message. Comme si la vente était une équation — et que tu n'as pas encore trouvé la variable manquante.",
-    label: "L'outil qu'il te faut",
+// =============================================
+// DONNÉES
+// =============================================
+const PRODUITS = {
+  studio: {
     titre: "Moment Troc Studio",
-    desc: "Ton problème ce n'est pas la formule. C'est que tu envoies le bon message à la mauvaise personne. Le Studio identifie le profil avant que tu parles — et génère le contenu qui active le bon circuit.",
+    desc: "Génère du contenu calibré pour chaque profil acheteur. Le Studio construit le message qui active le bon circuit — avant même que tu envoies quoi que ce soit.",
     cta: "Accéder au Studio",
-    lien: "https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiTW9tZW50IHRyb2Mgc3R1ZGlvIiwiYiI6IkonYWlkZXMgbGVzIGVudHJlcHJlbmV1cnMgw6AgcmVjb25uYcOudHJlIGxldXJzIHByb3NwZWN0IiwiaSI6Imh0dHBzOi8vaWJiLmNvL3lubTRNa2h6IiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfb244amZtIiwidCI6ImJvdXRpcXVlIn0="
+    lien: "https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiTW9tZW50IHRyb2Mgc3R1ZGlvIiwiYiI6IkonYWlkZXMgbGVzIGVudHJlcHJlbmV1cnMgw6AgcmVjb25uYcOudHJlIGxldXJzIHByb3NwZWN0IiwiaSI6Imh0dHBzOi8vaWJiLmNvL3lubTRNa2h6IiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfb244amZtIiwidCI6ImJvdXRpcXVlIn0=",
+    court: "Contenu qui active le bon circuit"
   },
-  optimiseur: {
-    rec: "Tu analyses. Tu affines. Comme si la vente se jouait sur la précision de l'offre — et que la bonne formulation allait tout débloquer.",
-    label: "L'outil qu'il te faut",
+  formulaire: {
     titre: "Formulaire de profilage",
-    desc: "Ce n'est pas ton offre qui coince. C'est que tu ne sais pas encore à qui tu parles vraiment. Le Formulaire capture le profil, le niveau de méfiance, et te dit où en est ton prospect — avant ta première proposition.",
+    desc: "Identifie silencieusement le profil acheteur et le niveau de méfiance de ton prospect. Tu sais à qui tu parles — avant de parler.",
     cta: "Accéder au Formulaire",
-    lien: "https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiRm9ybXVsYWlyZSBtb21lbnQgdHJvYyIsImIiOiJKJ2FpZGUgYXZlYyBjZXQgb3V0aWwgw6AgY2FwdHVyZXIgbGVzIGxlYWRzIHByb2ZpbCwgcGF5cyBuaXZlYXUgZGUgbcOpZmlhbmNlIiwiaSI6Imh0dHBzOi8vaWJiLmNvL25OMFZHRzlGIiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfb2I2a2tzIiwidCI6ImJvdXRpcXVlIn0="
+    lien: "https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiRm9ybXVsYWlyZSBtb21lbnQgdHJvYyIsImIiOiJKJ2FpZGUgYXZlYyBjZXQgb3V0aWwgw6AgY2FwdHVyZXIgbGVzIGxlYWRzIHByb2ZpbCwgcGF5cyBuaXZlYXUgZGUgbcOpZmlhbmNlIiwiaSI6Imh0dHBzOi8vaWJiLmNvL25OMFZHRzlGIiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfb2I2a2tzIiwidCI6ImJvdXRpcXVlIn0=",
+    court: "Profilage silencieux du prospect"
   },
-  elevateur: {
-    rec: "Tu respectes le rythme des autres. Tu attends. Mais pendant ce temps rien n'avance — et tu ne sais pas si c'est la patience ou l'évitement.",
-    label: "L'outil qu'il te faut",
+  ebook: {
     titre: "Ebook Moment Troc",
-    desc: "Ce n'est pas une question de timing. C'est une question de reconnaissance. Quand quelqu'un 'n'est pas prêt', c'est parce qu'il n'a pas encore été reconnu là où il est. Cet ebook t'explique pourquoi — et comment changer ça.",
+    desc: "Comprends les 6 profils acheteurs et ce qui déclenche leur passage à l'acte. La base de toute vente qui ne force pas.",
     cta: "Accéder à l'Ebook",
-    lien: "https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiRWJvb2sgbW9tZW50IHRyb2MiLCJiIjoiSidhaWRlcyBsZXMgZ2VucyDDoCByZWNvbm5hw650cmUgbGV1cnMgcHJvc3BlY3QiLCJpIjoiaHR0cHM6Ly9wb3N0aW1nLmNjL1l2bjBSd2NQIiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfYTh3cmFiIiwidCI6ImJvdXRpcXVlIn0="
+    lien: "https://meshak242.github.io/Troc-formulaire-lab/?cfg=eyJwIjoiRWJvb2sgbW9tZW50IHRyb2MiLCJiIjoiSidhaWRlcyBsZXMgZ2VucyDDoCByZWNvbm5hw650cmUgbGV1cnMgcHJvc3BlY3QiLCJpIjoiaHR0cHM6Ly9wb3N0aW1nLmNjL1l2bjBSd2NQIiwiZiI6Imh0dHBzOi8vZm9ybXNwcmVlLmlvL2YvbWxnb2dibG8iLCJyIjoiaHR0cHM6Ly9rZWxlaHl2Yi5teWNoYXJpb3cuc2hvcC9wcmRfYTh3cmFiIiwidCI6ImJvdXRpcXVlIn0=",
+    court: "Comprendre les profils acheteurs"
   }
 };
 
-let ecranActuel = 'e1';
+// =============================================
+// QUIZ
+// =============================================
+const QUESTIONS = [
+  {
+    texte: "Tu travailles dans quel domaine ?",
+    choix: [
+      { label: "Freelance (graphisme, rédaction, développement…)", pts: { studio:2, formulaire:1, ebook:0 }, tag: "freelance" },
+      { label: "Commerçant (produits physiques, boutique)", pts: { studio:0, formulaire:2, ebook:1 }, tag: "commercant" },
+      { label: "Entrepreneur digital (formation, service en ligne)", pts: { studio:1, formulaire:1, ebook:2 }, tag: "digital" },
+      { label: "Autre", pts: { studio:1, formulaire:1, ebook:1 }, tag: "autre" }
+    ]
+  },
+  {
+    texte: "Ton problème principal en ce moment ?",
+    choix: [
+      { label: "Trouver des clients", pts: { studio:1, formulaire:2, ebook:0 }, tag: "trouver" },
+      { label: "Convaincre ceux qui hésitent", pts: { studio:0, formulaire:1, ebook:2 }, tag: "convaincre" },
+      { label: "Créer du contenu qui vend", pts: { studio:3, formulaire:0, ebook:0 }, tag: "contenu" },
+      { label: "Autre", pts: { studio:1, formulaire:1, ebook:1 }, tag: "autre2" }
+    ]
+  },
+  {
+    texte: "Comment tu prospectes aujourd'hui ?",
+    choix: [
+      { label: "Facebook (posts, groupes, page)", pts: { studio:3, formulaire:0, ebook:0 }, tag: "facebook" },
+      { label: "DM directs (messages privés)", pts: { studio:0, formulaire:3, ebook:0 }, tag: "dm" },
+      { label: "Bouche à oreille", pts: { studio:0, formulaire:1, ebook:2 }, tag: "bouche" },
+      { label: "Autre", pts: { studio:1, formulaire:1, ebook:1 }, tag: "autre3" }
+    ]
+  },
+  {
+    texte: "Quand un prospect ne répond plus, tu fais quoi ?",
+    choix: [
+      { label: "Je relance avec un nouveau message", pts: { studio:2, formulaire:1, ebook:0 }, tag: "relance" },
+      { label: "J'analyse ce qui a bloqué", pts: { studio:0, formulaire:2, ebook:1 }, tag: "analyse" },
+      { label: "J'attends qu'il revienne de lui-même", pts: { studio:0, formulaire:0, ebook:3 }, tag: "attends" }
+    ]
+  }
+];
 
-function allerA(id) {
-  document.getElementById(ecranActuel).classList.remove('actif');
-  const cible = document.getElementById(id);
-  cible.querySelectorAll('.q-label,.q-texte,.choix-btn,.r-reconnaissance,.r-sep,.r-outil-label,.r-outil-titre,.r-outil-desc,.r-cta,.r-reset').forEach(el => {
-    el.style.animation = 'none'; el.offsetHeight; el.style.animation = '';
+let scores = { studio:0, formulaire:0, ebook:0 };
+let reponses = [];
+let qActuelle = 0;
+let ecranActuel = "e1";
+let produitsRanges = [];
+let liensStock = {};
+
+function demarrerQuiz() {
+  scores = { studio:0, formulaire:0, ebook:0 };
+  reponses = [];
+  qActuelle = 0;
+  allerA("e2");
+  afficherQuestion();
+}
+
+function afficherQuestion() {
+  const q = QUESTIONS[qActuelle];
+  const total = QUESTIONS.length;
+  const pct = Math.round((qActuelle / total) * 100);
+
+  document.getElementById("quiz-step").textContent = "Question " + (qActuelle+1) + " / " + total;
+  document.getElementById("quiz-pct").textContent = pct + "%";
+  document.getElementById("quiz-bar").style.width = pct + "%";
+  document.getElementById("quiz-question").textContent = q.texte;
+
+  const container = document.getElementById("quiz-choix");
+  container.innerHTML = "";
+
+  q.choix.forEach((c, i) => {
+    const btn = document.createElement("button");
+    btn.className = "choix-item";
+    btn.innerHTML = `<span class="choix-num">${String(i+1).padStart(2,"0")}</span><span class="choix-texte">${c.label}</span>`;
+    btn.onclick = () => repondre(c);
+    container.appendChild(btn);
+    setTimeout(() => btn.classList.add("visible"), 80 + i * 120);
   });
-  cible.classList.add('actif');
+}
+
+function repondre(choix) {
+  scores.studio     += choix.pts.studio;
+  scores.formulaire += choix.pts.formulaire;
+  scores.ebook      += choix.pts.ebook;
+  reponses.push(choix.tag);
+  qActuelle++;
+
+  if (qActuelle < QUESTIONS.length) {
+    afficherQuestion();
+  } else {
+    construireResume();
+  }
+}
+
+// =============================================
+// RÉSUMÉ PERSONNALISÉ
+// =============================================
+function construireResume() {
+  produitsRanges = Object.keys(scores).sort((a,b) => scores[b] - scores[a]);
+
+  // Domaine
+  const domaineMap = {
+    freelance: "Tu es freelance",
+    commercant: "Tu es commerçant",
+    digital: "Tu es entrepreneur digital",
+    autre: "Tu travailles à ton compte"
+  };
+  const domaine = domaineMap[reponses[0]] || "Tu travailles à ton compte";
+
+  // Problème
+  const pbMap = {
+    trouver: "tu cherches à trouver des clients",
+    convaincre: "tu as du mal à convaincre ceux qui hésitent",
+    contenu: "tu veux créer du contenu qui vend vraiment",
+    autre2: "tu fais face à un blocage dans ta vente"
+  };
+  const pb = pbMap[reponses[1]] || "tu rencontres un blocage dans ta vente";
+
+  // Prospection
+  const proMap = {
+    facebook: "Tu prospectes sur Facebook",
+    dm: "Tu passes par des messages directs",
+    bouche: "Tu comptes sur le bouche à oreille",
+    autre3: "Tu utilises d'autres canaux de prospection"
+  };
+  const pro = proMap[reponses[2]] || "Tu prospectes";
+
+  // Réaction prospect
+  const reactMap = {
+    relance: "Quand un prospect disparaît, tu relances — mais sans résultat.",
+    analyse: "Quand un prospect disparaît, tu analyses — mais tu n'as pas encore les bonnes clés.",
+    attends: "Quand un prospect disparaît, tu attends — mais ce moment ne revient pas."
+  };
+  const react = reactMap[reponses[3]] || "";
+
+  // Conclusion selon produit principal
+  const conclusionMap = {
+    studio: "Ce n'est pas ton message qui coince. C'est que tu parles avant de reconnaître à qui tu t'adresses.",
+    formulaire: "Ce n'est pas ton offre qui coince. C'est que tu ne sais pas encore vraiment qui est en face de toi.",
+    ebook: "Ce n'est pas le timing qui coince. C'est que personne ne les a encore reconnus là où ils en sont."
+  };
+
+  // Titre résumé
+  document.getElementById("resume-titre").innerHTML =
+    `${domaine}. <em>${pb.charAt(0).toUpperCase() + pb.slice(1)}.</em>`;
+
+  // Blocs
+  const blocsData = [
+    { icon: "◈", texte: `<strong>${pro}</strong> — mais les résultats ne sont pas au rendez-vous.` },
+    { icon: "◈", texte: react },
+    { icon: "◈", texte: conclusionMap[produitsRanges[0]] }
+  ];
+
+  const blocsEl = document.getElementById("resume-blocs");
+  blocsEl.innerHTML = "";
+  blocsData.forEach((b, i) => {
+    const el = document.createElement("div");
+    el.className = "resume-item";
+    el.style.setProperty("--d", (0.5 + i * 0.18) + "s");
+    el.innerHTML = `<span class="resume-icon">${b.icon}</span><span class="resume-texte">${b.texte}</span>`;
+    blocsEl.appendChild(el);
+  });
+
+  document.getElementById("resume-conclusion").textContent = conclusionMap[produitsRanges[0]];
+
+  allerA("e3");
+}
+
+// =============================================
+// RÉSULTAT
+// =============================================
+function afficherResultat() {
+  const principal = produitsRanges[0];
+  const autre1    = produitsRanges[1];
+  const autre2    = produitsRanges[2];
+
+  const d = PRODUITS[principal];
+  document.getElementById("r-titre").textContent = d.titre;
+  document.getElementById("r-desc").textContent  = d.desc;
+  const cta = document.getElementById("r-cta");
+  cta.textContent      = d.cta;
+  cta.dataset.lien     = d.lien;
+
+  const a1 = PRODUITS[autre1];
+  document.getElementById("r-autre-1-nom").textContent  = a1.titre;
+  document.getElementById("r-autre-1-desc").textContent = a1.court;
+  document.getElementById("r-autre-1").dataset.lien     = a1.lien;
+
+  const a2 = PRODUITS[autre2];
+  document.getElementById("r-autre-2-nom").textContent  = a2.titre;
+  document.getElementById("r-autre-2-desc").textContent = a2.court;
+  document.getElementById("r-autre-2").dataset.lien     = a2.lien;
+
+  allerA("e4");
+}
+
+function acceder(cible) {
+  let lien = "";
+  if (cible === "principal") lien = document.getElementById("r-cta").dataset.lien;
+  else if (cible === "autre1") lien = document.getElementById("r-autre-1").dataset.lien;
+  else if (cible === "autre2") lien = document.getElementById("r-autre-2").dataset.lien;
+  if (lien) window.open(lien, "_blank");
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+function allerA(id) {
+  document.getElementById(ecranActuel).classList.remove("actif");
+  document.getElementById(id).classList.add("actif");
   ecranActuel = id;
+  // Si on passe au résultat depuis résumé
+  if (id === "e4" && produitsRanges.length) afficherResultat();
 }
 
-function choisir(profil) {
-  const d = profils[profil];
-  document.getElementById('r-rec').textContent = d.rec;
-  document.getElementById('r-label').textContent = d.label;
-  document.getElementById('r-titre').textContent = d.titre;
-  document.getElementById('r-desc').textContent = d.desc;
-  const cta = document.getElementById('r-cta');
-  cta.textContent = d.cta;
-  cta.href = d.lien;
-  allerA('e3');
+function recommencer() {
+  scores = { studio:0, formulaire:0, ebook:0 };
+  reponses = [];
+  qActuelle = 0;
+  allerA("e1");
 }
-
-function recommencer() { allerA('e1'); }
 
 function ouvrirPage() {
-  const portail = document.getElementById('portail');
-  const page = document.getElementById('page');
-  portail.style.transition = 'opacity 0.8s ease';
-  portail.style.opacity = '0';
+  const portail = document.getElementById("portail");
+  const page    = document.getElementById("page");
+  portail.style.transition = "opacity 0.7s ease";
+  portail.style.opacity = "0";
   setTimeout(() => {
-    portail.style.display = 'none';
-    page.classList.add('visible');
+    portail.style.display = "none";
+    page.classList.add("visible");
+    document.getElementById("btn-retour").style.display = "block";
     window.scrollTo(0, 0);
-  }, 800);
+  }, 700);
 }
 
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+function revenirPortail() {
+  const portail = document.getElementById("portail");
+  const page    = document.getElementById("page");
+  page.classList.remove("visible");
+  document.getElementById("btn-retour").style.display = "none";
+  portail.style.display = "";
+  portail.style.opacity = "0";
+  setTimeout(() => {
+    portail.style.transition = "opacity 0.7s ease";
+    portail.style.opacity = "1";
+  }, 50);
+  recommencer();
+  window.scrollTo(0, 0);
+}
+
+// =============================================
+// SCROLL REVEAL
+// =============================================
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }});
 }, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
